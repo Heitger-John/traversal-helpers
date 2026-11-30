@@ -96,7 +96,23 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> uniqueEven = new HashSet<>();
+        uniqueEven = countUniqueEvensHelper(root, uniqueEven);
+        return uniqueEven.size();
+    }
+    public static Set<Integer> countUniqueEvensHelper(TreeNode current, Set<Integer> set)
+    {
+        if (current == null)
+        {
+            return set;
+        }
+        if (current.data % 2 == 0)
+        {
+            set.add(current.data);
+        }
+        countUniqueEvensHelper(current.left, set);
+        countUniqueEvensHelper(current.right, set);
+        return set;
     }
 
     /**
