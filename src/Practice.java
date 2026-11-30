@@ -58,7 +58,22 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> oneChildSet = new HashSet<>();
+        return oneChildValuesHelper(root, oneChildSet);
+    }
+    public static Set<Integer> oneChildValuesHelper (TreeNode current, Set<Integer> set)
+    {
+        if (current == null)
+        {
+            return set;
+        }
+        if ((current.left == null && current.right != null) || (current.left != null && current.right == null))
+        {
+            set.add(current.data);
+        }
+        oneChildValuesHelper(current.left, set);
+        oneChildValuesHelper(current.right, set);
+        return set;
     }
 
     /**
