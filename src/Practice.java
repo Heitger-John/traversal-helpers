@@ -133,6 +133,23 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        Set<Integer> booleanCheck = new HashSet<>();
+        return hasRepeatedValueHelper(root, booleanCheck);
     }
+    public static boolean hasRepeatedValueHelper(TreeNode current, Set<Integer> set)
+    {
+        if (current == null)
+        {
+            return false;
+        }
+        if (set.contains(current.data))
+        {
+            return true;
+        }
+        set.add(current.data);
+        
+        return hasRepeatedValueHelper(current.left, set) || hasRepeatedValueHelper(current.right, set);
+    }
+
+   
 }
